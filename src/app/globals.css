@@ -242,7 +242,17 @@ body { overscroll-behavior: none; }
   .playing-card.offset-1 { transform: translate(calc(-50% + 78vw), -50%) scale(.82); }
   .playing-card.offset-neg-2 { transform: translate(calc(-50% - 145vw), -50%) scale(.72); }
   .playing-card.offset-2 { transform: translate(calc(-50% + 145vw), -50%) scale(.72); }
-  .playing-card:not(.is-active) { opacity: .34 !important; }
+  /* On phones, show one card only. Other cards remain in the deck and appear when swiped to. */
+  .playing-card:not(.is-active) {
+    opacity: 0 !important;
+    visibility: hidden;
+    pointer-events: none !important;
+  }
+  .playing-card.is-active {
+    visibility: visible;
+    opacity: 1 !important;
+    z-index: 50 !important;
+  }
   .card-face { border-radius: 20px; }
   .card-back { padding: 16px 17px 13px; }
   .card-content { padding: 15px 0 10px; }
