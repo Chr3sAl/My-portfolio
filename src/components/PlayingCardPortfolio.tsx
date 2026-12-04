@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { PointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Code2, Github, GraduationCap, Layers3, Mail, Sparkles } from "lucide-react";
@@ -16,8 +17,6 @@ const cards: { id: CardId; label: string; number: string; eyebrow: string }[] = 
   { id: "skills", label: "SKILLS", number: "04", eyebrow: "TOOLS & TECHNOLOGIES" },
   { id: "experience", label: "EXPERIENCE", number: "05", eyebrow: "EDUCATION & JOURNEY" },
 ];
-
-const palette = ["#BAE6FD", "#DBEAFE", "#0D9488", "#0891B2"];
 
 export default function PlayingCardPortfolio() {
   const [activeIndex, setActiveIndex] = useState(2);
@@ -42,7 +41,7 @@ export default function PlayingCardPortfolio() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [move]);
 
-  const onPointerDown = (event: React.PointerEvent<HTMLElement>) => {
+  const onPointerDown = (event: PointerEvent<HTMLElement>) => {
     startX.current = event.clientX;
     startY.current = event.clientY;
   };
