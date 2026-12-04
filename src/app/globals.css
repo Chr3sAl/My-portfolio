@@ -156,3 +156,41 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Keep every existing inner route within the approved dark palette. */
+.site-content { color: var(--ice); }
+.site-content [class*="bg-white"],
+.site-content [class*="bg-slate-50"],
+.site-content [class*="bg-slate-100"],
+.site-content [class*="bg-slate-200"] {
+  background-color: rgba(219,234,254,.055) !important;
+}
+.site-content [class*="text-slate-900"],
+.site-content [class*="text-slate-800"],
+.site-content [class*="text-slate-700"],
+.site-content [class*="text-slate-600"],
+.site-content [class*="text-slate-500"] {
+  color: var(--blue) !important;
+}
+.site-content [class*="border-white"],
+.site-content [class*="border-slate-200"] {
+  border-color: rgba(219,234,254,.15) !important;
+}
+.site-content [class*="from-sky-50"],
+.site-content [class*="to-cyan-50"],
+.site-content section[class*="bg-"] {
+  background: var(--navy) !important;
+}
+.site-content .rounded-full {
+  color: var(--sky) !important;
+  background-color: rgba(8,145,178,.14) !important;
+  box-shadow: none !important;
+}
+.site-content input,
+.site-content textarea,
+.site-content select {
+  color: var(--ice);
+  background: rgba(219,234,254,.06);
+  border-color: rgba(219,234,254,.2);
+}
