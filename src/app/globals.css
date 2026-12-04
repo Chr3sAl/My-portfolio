@@ -201,8 +201,8 @@ html, body { width: 100%; min-height: 100%; }
 body { overscroll-behavior: none; }
 .portfolio-shell { width: 100%; min-height: 100vh; min-height: 100dvh; }
 .playing-card { transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
-.playing-card-inner { isolation: isolate; }
-.card-face { transform: translateZ(1px); }
+/* Do not isolate this 3D context: isolation flattens the card faces in some mobile browsers. */
+.playing-card-inner { isolation: auto; }
 .card-front { transform: rotateY(0deg) translateZ(1px); }
 .card-back { transform: rotateY(180deg) translateZ(1px); }
 .playing-card-stage { touch-action: pan-y pinch-zoom; overscroll-behavior-x: contain; }
@@ -238,10 +238,10 @@ body { overscroll-behavior: none; }
     max-height: 100%;
     border-radius: 20px;
   }
-  .playing-card.offset-neg-1 { transform: translate(calc(-50% - 48vw), -50%) scale(.88); }
-  .playing-card.offset-1 { transform: translate(calc(-50% + 48vw), -50%) scale(.88); }
-  .playing-card.offset-neg-2 { transform: translate(calc(-50% - 92vw), -50%) scale(.78); }
-  .playing-card.offset-2 { transform: translate(calc(-50% + 92vw), -50%) scale(.78); }
+  .playing-card.offset-neg-1 { transform: translate(calc(-50% - 78vw), -50%) scale(.82); }
+  .playing-card.offset-1 { transform: translate(calc(-50% + 78vw), -50%) scale(.82); }
+  .playing-card.offset-neg-2 { transform: translate(calc(-50% - 145vw), -50%) scale(.72); }
+  .playing-card.offset-2 { transform: translate(calc(-50% + 145vw), -50%) scale(.72); }
   .playing-card:not(.is-active) { opacity: .34 !important; }
   .card-face { border-radius: 20px; }
   .card-back { padding: 16px 17px 13px; }
