@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Code2, Github, GraduationCap, Layers3, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Github, GraduationCap, Layers3, Sparkles } from "lucide-react";
 import { projects } from "@/data/projects";
 
 type CardId = "contact" | "about" | "home" | "projects" | "skills" | "experience";
@@ -44,6 +44,7 @@ export default function PlayingCardPortfolio() {
   const onPointerDown = (event: PointerEvent<HTMLElement>) => {
     startX.current = event.clientX;
     startY.current = event.clientY;
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const onPointerUp = (event: PointerEvent<HTMLElement>) => {
@@ -132,7 +133,7 @@ export default function PlayingCardPortfolio() {
       </header>
 
       <section className="card-stage-wrap">
-        <div className="stage-heading"><p>AN INTERACTIVE PORTFOLIO</p><h1>Pick a card. <span>Discover my world.</span></h1><p className="stage-subtitle">Select a card to turn it over. Swipe or use the arrows to explore.</p></div>
+        <div className="stage-heading"><p>AN INTERACTIVE PORTFOLIO</p><h1>Pick a card. <span>Discover my world.</span></h1><p className="stage-subtitle">Tap a card to reveal it. Swipe left or right to explore.</p></div>
         <div className="playing-card-stage" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => { startX.current = null; startY.current = null; }} aria-label="Playing card portfolio navigation">
           {cards.map((card, index) => {
             const offset = index - activeIndex;
@@ -177,15 +178,7 @@ export default function PlayingCardPortfolio() {
             );
           })}
         </div>
-        <div className="card-controls">
-          <button type="button" className="round-control" onClick={() => move(-1)} disabled={activeIndex === 0} aria-label="Previous card"><ArrowLeft size={19}/></button>
-          <div className="card-progress" aria-label={`Card ${activeIndex + 1} of 6`}>
-            {cards.map((card, index) => <button key={card.id} type="button" onClick={() => { setActiveIndex(index); setFlipped(false); }} className={index === activeIndex ? "progress-dot active" : "progress-dot"} aria-label={`Go to ${card.label}`}/>)}
-          </div>
-          <button type="button" className="round-control" onClick={() => move(1)} disabled={activeIndex === cards.length - 1} aria-label="Next card"><ArrowRight size={19}/></button>
-        </div>
-        <div className="gesture-hint"><span><ArrowLeft size={13}/> SWIPE</span><span className="hint-divider"/> <span>CLICK TO FLIP <ArrowDown size={13}/></span><span className="hint-divider"/> <span>SWIPE <ArrowRight size={13}/></span></div>
-        <p className="active-card-label">{activeCard.number} — {activeCard.label}{flipped ? " · REVEALED" : " · TAP TO REVEAL"}</p>
+        <p className="swipe-instruction">← SWIPE TO EXPLORE → <span>·</span> TAP TO FLIP</p>
       </section>
       <footer className="portfolio-footer"><span>© {new Date().getFullYear()} CHRISTIAN TOKY</span><span>DESIGNED TO BE DISCOVERED</span><span>BUILT WITH NEXT.JS & TYPESCRIPT</span></footer>
     </main>
