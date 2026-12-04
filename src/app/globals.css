@@ -50,7 +50,12 @@ button { font: inherit; }
 .stage-heading h1 span { color: var(--sky); }
 .stage-subtitle { color: var(--blue); opacity: .76; font-size: 12px; }
 .playing-card-stage { position: relative; width: 100%; height: clamp(390px, 57vh, 530px); max-height: 560px; perspective: 1800px; touch-action: pan-y; user-select: none; overflow: hidden; }
-.playing-card { position: absolute; left: 50%; top: 50%; width: clamp(230px, 27vw, 310px); height: clamp(340px, 43vw, 450px); max-height: 92%; padding: 0; border: 0; border-radius: 22px; background: transparent; cursor: pointer; transform: translate(calc(-50% + var(--offset) * min(19vw, 220px)), -50%) scale(calc(1 - min(abs(var(--offset)), 2) * .075)); transition: transform .72s cubic-bezier(.2,.8,.2,1), opacity .55s ease, filter .55s ease; filter: saturate(calc(1 - min(abs(var(--offset)), 2) * .16)); }
+.playing-card { position: absolute; left: 50%; top: 50%; width: clamp(230px, 27vw, 310px); height: clamp(340px, 43vw, 450px); max-height: 92%; padding: 0; border: 0; border-radius: 22px; background: transparent; cursor: pointer; transition: transform .72s cubic-bezier(.2,.8,.2,1), opacity .55s ease, filter .55s ease; }
+.playing-card.offset-0 { transform: translate(-50%, -50%) scale(1); filter: none; }
+.playing-card.offset-neg-1 { transform: translate(calc(-50% - 220px), -50%) scale(.925); filter: saturate(.84); }
+.playing-card.offset-1 { transform: translate(calc(-50% + 220px), -50%) scale(.925); filter: saturate(.84); }
+.playing-card.offset-neg-2 { transform: translate(calc(-50% - 410px), -50%) scale(.85); filter: saturate(.68); }
+.playing-card.offset-2 { transform: translate(calc(-50% + 410px), -50%) scale(.85); filter: saturate(.68); }
 .playing-card:focus-visible { outline: 2px solid var(--sky); outline-offset: 6px; }
 .playing-card.is-active { cursor: pointer; }
 .playing-card-inner { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .85s cubic-bezier(.2,.75,.2,1); }
@@ -131,7 +136,11 @@ button { font: inherit; }
   .stage-heading { margin-bottom: 9px; }
   .stage-subtitle { max-width: 290px; margin: 0 auto; line-height: 1.5; }
   .playing-card-stage { height: min(490px, 58svh); min-height: 365px; }
-  .playing-card { width: min(64vw, 258px); height: min(91%, 380px); border-radius: 19px; transform: translate(calc(-50% + var(--offset) * 34vw), -50%) scale(calc(1 - min(abs(var(--offset)), 2) * .08)); }
+  .playing-card { width: min(64vw, 258px); height: min(91%, 380px); border-radius: 19px; }
+  .playing-card.offset-neg-1 { transform: translate(calc(-50% - 34vw), -50%) scale(.92); }
+  .playing-card.offset-1 { transform: translate(calc(-50% + 34vw), -50%) scale(.92); }
+  .playing-card.offset-neg-2 { transform: translate(calc(-50% - 64vw), -50%) scale(.84); }
+  .playing-card.offset-2 { transform: translate(calc(-50% + 64vw), -50%) scale(.84); }
   .card-face { border-radius: 19px; }
   .card-back { padding: 14px 14px 12px; }
   .card-content { padding-top: 13px; }
