@@ -194,3 +194,72 @@ button { font: inherit; }
   background: rgba(219,234,254,.06);
   border-color: rgba(219,234,254,.2);
 }
+
+
+/* Full-screen, gesture-first portfolio refinements */
+html, body { width: 100%; min-height: 100%; }
+body { overscroll-behavior: none; }
+.portfolio-shell { width: 100%; min-height: 100vh; min-height: 100dvh; }
+.playing-card { transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
+.playing-card-inner { isolation: isolate; }
+.card-face { transform: translateZ(1px); }
+.card-front { transform: rotateY(0deg) translateZ(1px); }
+.card-back { transform: rotateY(180deg) translateZ(1px); }
+.playing-card-stage { touch-action: pan-y pinch-zoom; overscroll-behavior-x: contain; }
+.swipe-instruction { margin: 14px 0 0; color: rgba(219,234,254,.7); font-size: 9px; font-weight: 700; letter-spacing: .18em; text-align: center; }
+.swipe-instruction span { padding: 0 8px; color: var(--cyan); }
+
+@media (max-width: 640px) {
+  .portfolio-shell { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+  .portfolio-header, .portfolio-footer { display: none; }
+  .card-stage-wrap {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: max(12px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom));
+    justify-content: space-evenly;
+    gap: 8px;
+  }
+  .stage-heading { flex: 0 0 auto; margin: 0; padding: 0 18px; }
+  .stage-heading > p:first-child { margin: 0 0 7px; font-size: 8px; }
+  .stage-heading h1 { margin: 0 0 6px; font-size: clamp(21px, 6vw, 27px); line-height: 1.12; }
+  .stage-subtitle { max-width: 300px; font-size: 11px; }
+  .playing-card-stage {
+    flex: 0 1 66svh;
+    width: 100%;
+    height: 66svh;
+    min-height: 0;
+    max-height: 560px;
+    overflow: visible;
+  }
+  .playing-card {
+    width: min(86vw, 360px);
+    height: min(62svh, 500px);
+    max-height: 100%;
+    border-radius: 20px;
+  }
+  .playing-card.offset-neg-1 { transform: translate(calc(-50% - 48vw), -50%) scale(.88); }
+  .playing-card.offset-1 { transform: translate(calc(-50% + 48vw), -50%) scale(.88); }
+  .playing-card.offset-neg-2 { transform: translate(calc(-50% - 92vw), -50%) scale(.78); }
+  .playing-card.offset-2 { transform: translate(calc(-50% + 92vw), -50%) scale(.78); }
+  .playing-card:not(.is-active) { opacity: .34 !important; }
+  .card-face { border-radius: 20px; }
+  .card-back { padding: 16px 17px 13px; }
+  .card-content { padding: 15px 0 10px; }
+  .home-profile { gap: 11px; margin-bottom: 15px; }
+  .profile-frame { width: 66px; height: 66px; }
+  .home-profile h2 { font-size: clamp(20px, 5.5vw, 24px); }
+  .card-content h2 { font-size: clamp(23px, 6vw, 27px); }
+  .back-lead { font-size: clamp(16px, 4.5vw, 19px); }
+  .back-copy { font-size: 11px; line-height: 1.65; }
+  .small-action { min-height: 42px; font-size: 11px; }
+  .swipe-instruction { flex: 0 0 auto; margin: 0; padding-bottom: 4px; font-size: 8px; }
+}
+@media (max-height: 700px) and (max-width: 640px) {
+  .stage-heading h1 { font-size: 21px; }
+  .playing-card-stage { flex-basis: 60svh; height: 60svh; }
+  .playing-card { height: min(57svh, 430px); }
+  .card-back { padding-top: 11px; padding-bottom: 10px; }
+  .card-content { padding-top: 10px; }
+  .home-profile { margin-bottom: 9px; }
+}
