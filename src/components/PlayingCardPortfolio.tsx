@@ -144,7 +144,7 @@ export default function PlayingCardPortfolio() {
               <div
                 key={card.id}
                 role="button"
-                className={\`playing-card offset-\${offset < 0 ? "neg-" + Math.abs(offset) : offset} \${isActive ? "is-active" : ""} \${flipped && isActive ? "is-flipped" : ""}\`}
+                className={`playing-card offset-${offset < 0 ? "neg-" + Math.abs(offset) : offset} ${isActive ? "is-active" : ""} ${flipped && isActive ? "is-flipped" : ""}`}
                 style={{ zIndex: 20 - Math.abs(offset), opacity: visible ? (isActive ? 1 : Math.abs(offset) === 1 ? 0.82 : 0.48) : 0, pointerEvents: visible ? "auto" : "none" }}
                 onClick={(event) => {
                   if (suppressClick.current || (event.target as HTMLElement).closest("a,button")) return;
@@ -158,7 +158,7 @@ export default function PlayingCardPortfolio() {
                     else setFlipped((value) => !value);
                   }
                 }}
-                aria-label={isActive ? \`\${flipped ? "Show front of" : "Flip"} \${card.label} card\` : \`Select \${card.label} card\`}
+                aria-label={isActive ? `${flipped ? "Show front of" : "Flip"} ${card.label} card` : `Select ${card.label} card`}
                 aria-pressed={isActive && flipped}
                 tabIndex={visible ? 0 : -1}
               >
