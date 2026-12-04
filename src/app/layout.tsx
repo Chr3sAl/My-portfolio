@@ -1,8 +1,14 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Christian Toky | Portfolio",
-  description: "Software Engineer Portfolio",
+  title: "Christian Toky | Software Engineer",
+  description: "Explore the work, skills, and journey of Christian Toky — Software Engineer.",
+  metadataBase: new URL("https://chr3stiantoky.vercel.app"),
+  openGraph: {
+    title: "Christian Toky | Software Engineer",
+    description: "Building software. Solving problems. Creating possibilities.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
