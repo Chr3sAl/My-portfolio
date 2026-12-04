@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
+import type { PointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Code2, Github, GraduationCap, Layers3, Mail, Sparkles } from "lucide-react";
@@ -23,6 +24,7 @@ export default function PlayingCardPortfolio() {
   const [flipped, setFlipped] = useState(false);
   const startX = useRef<number | null>(null);
   const startY = useRef<number | null>(null);
+  const suppressClick = useRef(false);
   const suppressClick = useRef(false);
   const activeCard = cards[activeIndex];
 
@@ -46,7 +48,7 @@ export default function PlayingCardPortfolio() {
     startY.current = event.clientY;
   };
 
-  const onPointerUp = (event: React.PointerEvent<HTMLElement>) => {
+  const onPointerUp = (event: PointerEvent<HTMLElement>) => {
     if (startX.current === null || startY.current === null) return;
     const dx = event.clientX - startX.current;
     const dy = event.clientY - startY.current;
@@ -139,16 +141,24 @@ export default function PlayingCardPortfolio() {
             const visible = Math.abs(offset) <= 2;
             const isActive = offset === 0;
             return (
-              <button
-                type="button"
+              <div
                 key={card.id}
-                className={`playing-card ${isActive ? "is-active" : ""} ${flipped && isActive ? "is-flipped" : ""}`}
-                style={{ "--offset": offset, "--card-order": index, zIndex: 20 - Math.abs(offset), opacity: visible ? (isActive ? 1 : Math.abs(offset) === 1 ? 0.82 : 0.48) : 0, pointerEvents: visible ? "auto" : "none" } as React.CSSProperties}
-                onClick={() => {
+                role="button"
+                className={\`playing-card offset-\${offset < 0 ? "neg-" + Math.abs(offset) : offset} \${isActive ? "is-active" : ""} \${flipped && isActive ? "is-flipped" : ""}\`}
+                style={{ zIndex: 20 - Math.abs(offset), opacity: visible ? (isActive ? 1 : Math.abs(offset) === 1 ? 0.82 : 0.48) : 0, pointerEvents: visible ? "auto" : "none" }}
+                onClick={(event) => {
+                  if (suppressClick.current || (event.target as HTMLElement).closest("a,button")) return;
                   if (!isActive) { setActiveIndex(index); setFlipped(false); }
                   else setFlipped((value) => !value);
                 }}
-                aria-label={isActive ? `${flipped ? "Show front of" : "Flip"} ${card.label} card` : `Select ${card.label} card`}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    if (!isActive) { setActiveIndex(index); setFlipped(false); }
+                    else setFlipped((value) => !value);
+                  }
+                }}
+                aria-label={isActive ? \`\${flipped ? "Show front of" : "Flip"} \${card.label} card\` : \`Select \${card.label} card\`}
                 aria-pressed={isActive && flipped}
                 tabIndex={visible ? 0 : -1}
               >
