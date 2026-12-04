@@ -24,6 +24,7 @@ export default function PlayingCardPortfolio() {
   const [flipped, setFlipped] = useState(false);
   const startX = useRef<number | null>(null);
   const startY = useRef<number | null>(null);
+  const suppressClick = useRef(false);
   const activeCard = cards[activeIndex];
 
   const move = useCallback((direction: number) => {
@@ -50,7 +51,7 @@ export default function PlayingCardPortfolio() {
     if (startX.current === null || startY.current === null) return;
     const dx = event.clientX - startX.current;
     const dy = event.clientY - startY.current;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) move(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) { suppressClick.current = true; move(dx < 0 ? 1 : -1); window.setTimeout(() => { suppressClick.current = false; }, 80); }
     startX.current = null;
     startY.current = null;
   };
@@ -165,7 +166,7 @@ export default function PlayingCardPortfolio() {
                     <span className="back-bottomline"><span>TURN IDEAS INTO SOFTWARE</span><span>✦</span></span>
                   </span>
                 </span>
-              </button>
+              </div>
             );
           })}
         </div>
