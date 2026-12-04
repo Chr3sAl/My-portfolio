@@ -2,10 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
-import type { PointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Code2, Github, GraduationCap, Layers3, Mail, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Code2, Github, GraduationCap, Layers3, Sparkles } from "lucide-react";
 import { projects } from "@/data/projects";
 
 type CardId = "contact" | "about" | "home" | "projects" | "skills" | "experience";
@@ -24,7 +23,6 @@ export default function PlayingCardPortfolio() {
   const [flipped, setFlipped] = useState(false);
   const startX = useRef<number | null>(null);
   const startY = useRef<number | null>(null);
-  const suppressClick = useRef(false);
   const suppressClick = useRef(false);
   const activeCard = cards[activeIndex];
 
